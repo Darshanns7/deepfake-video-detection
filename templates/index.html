@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Detection System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>DeepFake Detection</h1>
+            <p>AI-powered video authenticity analysis</p>
+        </header>
+
+        <section class="upload-card">
+
+            <h2>Analyze a Video</h2>
+            <p class="subtitle">
+                Upload an MP4, AVI, MOV or MKV video for analysis.
+            </p>
+
+            <label for="videoInput" class="upload-area" id="uploadArea">
+                <div class="upload-icon">↑</div>
+                <h3>Choose a video or drag it here</h3>
+                <p>Maximum file size: 100 MB</p>
+            </label>
+
+            <input
+                type="file"
+                id="videoInput"
+                accept=".mp4,.avi,.mov,.mkv"
+                hidden
+            >
+
+            <div id="fileInfo" class="file-info hidden"></div>
+
+            <video id="videoPreview" controls class="video-preview hidden"></video>
+
+            <button id="analyzeButton" disabled>
+                Analyze Video
+            </button>
+
+            <div id="loading" class="loading hidden">
+                Analyzing video. Please wait...
+            </div>
+
+            <div id="errorMessage" class="error hidden"></div>
+
+        </section>
+
+        <section id="resultSection" class="result-card hidden">
+            <h2>Analysis Result</h2>
+
+            <div id="prediction" class="prediction"></div>
+
+            <div class="probability">
+                <p>Fake Probability: <strong id="fakeProbability"></strong></p>
+                <p>Real Probability: <strong id="realProbability"></strong></p>
+            </div>
+
+            <div class="details">
+                <p>Frames Processed: <strong id="framesProcessed"></strong></p>
+                <p>Faces Detected: <strong id="facesDetected"></strong></p>
+                <p>Fallback Frames: <strong id="fallbackFrames"></strong></p>
+            </div>
+
+            <p id="warning" class="warning"></p>
+        </section>
+
+        <footer>
+            <p>Experimental AI system. Predictions are not guarantees of authenticity.</p>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

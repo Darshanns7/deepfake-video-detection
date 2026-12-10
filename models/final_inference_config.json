@@ -1,0 +1,16 @@
+{
+    "model": "EfficientNet-B0",
+    "preprocessing": "MTCNN",
+    "device": "CPU",
+    "image_size": 224,
+    "frames_per_video": 10,
+    "face_confidence_threshold": 0.9,
+    "prediction_threshold": 0.5,
+    "classes": {
+        "FAKE": 0,
+        "REAL": 1
+    },
+    "validation_video_accuracy": 64.67,
+    "test_video_accuracy": 64.67,
+    "test_fake_recall": 53.33
+}
